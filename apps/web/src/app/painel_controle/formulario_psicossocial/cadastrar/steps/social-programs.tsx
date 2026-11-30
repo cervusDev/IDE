@@ -33,6 +33,7 @@ export const StepSocialPrograms = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
             <div className="md:col-span-5">
               <Input
+                type='number'
                 label="NIS (Cadastro Único)"
                 placeholder="Nº do NIS"
                 {...register("nis")}

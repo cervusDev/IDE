@@ -50,7 +50,6 @@ export class UpdateScreeningUseCase implements IUseCase<InputData, void> {
     if (!currentScreening?.id) {
       throw new ConflictError(`Nenhuma triagem ativa encontrada para este número de cadastro: #${registration}`)
     }
-    console.log('')
     if (!currentScreening.assignee?.id) {
       throw new ConflictError(`Nenhum assinante foi encontrado para essa triagem`)
     }

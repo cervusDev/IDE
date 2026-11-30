@@ -58,6 +58,7 @@ export const StepGeneralData = () => {
             <div className="md:col-span-5">
               <Input
                 label="Matrícula"
+                type="number"
                 placeholder="Nº de matrícula"
                 {...register("registration")}
               />
@@ -85,6 +86,7 @@ export const StepGeneralData = () => {
             </div>
             <div className="md:col-span-3">
               <Input
+                type='date'
                 label="Data de Nascimento"
                 placeholder="DD/MM/AAAA"
                 {...register("studentBirthDate")}
@@ -108,6 +110,7 @@ export const StepGeneralData = () => {
             </div>
             <div className="md:col-span-4">
               <Input
+                type='number'
                 label="RA (Registro atendido)"
                 placeholder="Nº do RA"
                 {...register("studentRa")}

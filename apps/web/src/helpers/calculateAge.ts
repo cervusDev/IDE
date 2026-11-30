@@ -1,7 +1,7 @@
 export const calculateAge = (birthDateStr: string): string => {
     if (!birthDateStr || birthDateStr.length < 10) return "";
 
-    const [day, month, year] = birthDateStr.split("/").map(Number);
+    const [year, month, day] = birthDateStr.split("-").map(Number);
     if (!day || !month || !year) return "";
 
     const birthDate = new Date(year, month - 1, day);

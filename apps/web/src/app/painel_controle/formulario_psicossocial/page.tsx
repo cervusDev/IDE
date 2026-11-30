@@ -95,7 +95,7 @@ const FormListView = () => {
 
   const columns = useMemo(() => getFormColumns({
     onDelete: async (item) => {
-       await deleteScreening({
+      await deleteScreening({
         registration: item.registration
       });
     }
@@ -112,23 +112,24 @@ const FormListView = () => {
             Gerencie e filtre os formulários cadastrados no sistema socioassistencial.
           </p>
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
           <Link
             href="/painel_controle/formulario_psicossocial/cadastrar"
-            className="px-6 py-3 text-base font-bold text-white bg-[#D72685] hover:opacity-80 rounded-xl transition-opacity shadow-md flex items-center gap-2.5 active:scale-[0.98]"
+            className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 px-5 sm:px-6 py-3 text-sm sm:text-base font-bold text-white bg-[#D72685] hover:opacity-80 rounded-xl transition-opacity shadow-md flex items-center gap-2.5 active:scale-[0.98] whitespace-nowrap"
           >
-            <Plus className="w-5 h-5 stroke-[2.5]" />
+            <Plus className="w-5 h-5 shrink-0 stroke-[2.5]" />
             <span>Novo Cadastro</span>
           </Link>
           <button
+            type="button"
             onClick={handleUpdate}
             disabled={isPending}
-            className="px-4 py-2 bg-[#307FE2] text-white rounded-xl font-bold hover:opacity-80 transition-opacity flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full sm:w-auto justify-center min-h-11 sm:min-h-0 px-4 py-2.5 sm:py-2 text-sm sm:text-base bg-[#307FE2] text-white rounded-xl font-bold hover:opacity-80 transition-opacity flex items-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.98] whitespace-nowrap"
           >
             {isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
             ) : (
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 shrink-0" />
             )}
             <span>Atualizar Idades</span>
           </button>

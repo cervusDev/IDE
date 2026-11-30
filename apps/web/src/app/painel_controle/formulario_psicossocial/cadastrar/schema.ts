@@ -41,14 +41,17 @@ const cleanContact = z.preprocess(
 export const step1Schema = z.object({
   // Identificação e Cadastro
   healthUnity: z.string().min(1, 'A unidade de saúde é obrigatória'),
-  registration: z.string().min(1, 'A matrícula é obrigatória'),
+  registration: z.string()
+    .trim()
+    .min(1, "A matrícula é obrigatória"),
 
   // Dados do Aluno
   studentName: z.string().min(1, 'O nome do aluno é obrigatório'),
   studentBirthDate: z.string().min(10, 'A data de nascimento deve ter o formato DD/MM/AAAA').max(10, 'A data de nascimento deve ter o formato DD/MM/AAAA'),
   studentColor: z.string().min(1, 'A cor/raça do aluno é obrigatória'),
   studentAge: z.string({ message: 'A idade do aluno é obrigatória' }),
-  studentRa: z.string().min(1, 'O número do RA é obrigatório'),
+  studentRa: z.string().min(1, 'O número do RA é obrigatório').trim()
+    .min(1, "O RA é obrigatóriO"),
   studentEducationalAttainment: z.string().min(1, 'A escolaridade do aluno é obrigatória'),
   studentSchoolName: z.string().min(1, 'O nome da escola do aluno é obrigatório'),
   studentSchoolPeriod: z.string().min(1, 'O período escolar do aluno é obrigatório'),
@@ -88,7 +91,9 @@ export const step1Schema = z.object({
 
 // Passo 2: Endereço
 export const step2Schema = z.object({
-  nis: z.string().optional(),
+  nis: z.string()
+    .trim()
+    .optional(),
 
   familyGrant: z.boolean().default(false),
   continuousCashBenefit: z.boolean().default(false),

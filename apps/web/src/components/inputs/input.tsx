@@ -1,14 +1,25 @@
 "use client";
 
-import { InputHTMLAttributes, useState } from "react";
+import { ChangeEvent, InputHTMLAttributes, KeyboardEvent, useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string;
   label: string;
+  allowDecimal?: boolean;
+  allowNegative?: boolean;
 }
 
-export function Input({ name, label, type = "text", ...props }: InputProps) {
+export function Input({
+  name,
+  label,
+  type = "text",
+  allowDecimal = false,
+  allowNegative = false,
+  onChange,
+  onKeyDown,
+  ...props
+}: InputProps) {
   const {
     register,
     formState: { errors },
@@ -18,7 +29,72 @@ export function Input({ name, label, type = "text", ...props }: InputProps) {
 
   const error = errors[name]?.message as string | undefined;
   const isPassword = type === "password";
+  const isNumber = type === "number";
   const inputType = isPassword ? (showPassword ? "text" : "password") : type;
+
+  const registered = register(name);
+
+  const sanitizeNumericValue = (rawValue: string): string => {
+    let result = rawValue;
+
+    // Padroniza vírgula para ponto se decimais forem permitidos
+    if (allowDecimal) {
+      result = result.replace(/,/g, ".");
+    }
+
+    // Remove qualquer caractere fora do permitido
+    const allowedPattern = allowDecimal
+      ? allowNegative
+        ? /[^0-9.-]/g
+        : /[^0-9.]/g
+      : allowNegative
+        ? /[^0-9-]/g
+        : /[^0-9]/g;
+
+    result = result.replace(allowedPattern, "");
+
+    // Mantém apenas um sinal de '-' no início, se permitido
+    if (allowNegative) {
+      const hasLeadingMinus = result.startsWith("-");
+      result = result.replace(/-/g, "");
+      if (hasLeadingMinus) {
+        result = "-" + result;
+      }
+    }
+
+    // Mantém apenas o primeiro ponto decimal, se permitido
+    if (allowDecimal) {
+      const parts = result.split(".");
+      if (parts.length > 2) {
+        result = parts[0] + "." + parts.slice(1).join("");
+      }
+    }
+
+    return result;
+  };
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (isNumber) {
+      const blockedKeys = ["e", "E", "+"];
+      if (!allowNegative) blockedKeys.push("-");
+      if (!allowDecimal) blockedKeys.push(".", ",");
+
+      if (blockedKeys.includes(e.key)) {
+        e.preventDefault();
+      }
+    }
+
+    onKeyDown?.(e);
+  };
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (isNumber) {
+      e.target.value = sanitizeNumericValue(e.target.value);
+    }
+
+    registered.onChange(e);
+    onChange?.(e);
+  };
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -33,13 +109,18 @@ export function Input({ name, label, type = "text", ...props }: InputProps) {
         <input
           id={name}
           type={inputType}
-          {...register(name)}
+          inputMode={isNumber ? (allowDecimal ? "decimal" : "numeric") : props.inputMode}
+          {...registered}
           {...props}
-          className={`h-11 focus:border-[#307FE2] w-full rounded-xl border bg-white px-3.5 text-sm text-zinc-900 placeholder:text-zinc-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#D72685] focus:border-[#D72685] transition-all shadow-sm ${isPassword ? "pr-11" : ""
-            } ${error
+          onKeyDown={handleKeyDown}
+          onChange={handleChange}
+          className={`h-11 focus:border-[#307FE2] w-full rounded-xl border bg-white px-3.5 text-sm text-zinc-900 placeholder:text-zinc-500 placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-[#D72685] focus:border-[#D72685] transition-all shadow-sm ${
+            isPassword ? "pr-11" : ""
+          } ${
+            error
               ? "border-red-500 focus:ring-red-500 focus:border-red-500"
               : "border-zinc-300"
-            }`}
+          }`}
         />
 
         {/* Botão de Exibir/Ocultar Senha integrado nativamente */}

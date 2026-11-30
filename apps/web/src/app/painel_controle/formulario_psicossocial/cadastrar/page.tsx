@@ -32,6 +32,7 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
   const [currentStep, setCurrentStep] = useState(firstStepValue);
   const isEditing = Boolean(formId) && !readOnly;
   const isMutating = isCreating || isUpdating;
+  const [readyStep, setReadyStep] = useState<number | null>(null);
 
   const methods = useForm<FormSchemaType>({
     resolver: zodResolver(fullFormSchema) as Resolver<FormSchemaType>,
@@ -175,6 +176,7 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
           onSuccess: () => {
             toast.success('Triagem atualizada com sucesso!');
             router.push('/painel_controle/formulario_psicossocial/');
+            methods.reset();
           },
           onError: () => {
             toast.error('Falha ao atualizar a triagem. Verifique os dados.');
@@ -277,15 +279,16 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
       onSuccess: () => {
         toast.success('Triagem criada com sucesso!');
         router.push('/painel_controle/formulario_psicossocial/');
+        methods.reset();
+        setCurrentStep(firstStepValue);
       },
       onError: () => {
         toast.success('Falha ao salvar a triagem. Verifique os dados.');
       },
     });
-  }, [readOnly, user?.id, isEditing, formId, createScreening, updateScreening, initialData?.registration, router]);
+  }, [readOnly, isEditing, formId, createScreening, user?.id, updateScreening, initialData?.registration, router, methods]);
 
 
-  const [readyStep, setReadyStep] = useState<number | null>(null);
 
   useEffect(() => {
     if (currentStep !== stepTitles.length) {
@@ -303,8 +306,8 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
 
   return (
     <div className="w-full max-w-5xl mx-auto p-6 sm:p-8 bg-white rounded-2xl border border-zinc-200 shadow-sm my-6 text-zinc-900">
-      <div className="flex items-center justify-between mb-4 pb-4 border-b border-zinc-100">
-        <h2 className="text-2xl font-bold text-zinc-900">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 mb-4 pb-3.5 sm:pb-4 border-b border-zinc-100 text-center sm:text-left">
+        <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 leading-snug min-w-0">
           {readOnly
             ? "Visualizar Cadastro Psicossocial"
             : isEditing
@@ -312,13 +315,19 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
               : "Novo Cadastro Psicossocial"}
         </h2>
         {readOnly && (
-          <span className="px-3 py-1 bg-[#43B02A] text-[#fff] text-xs font-semibold rounded-full border border-zinc-200">
+          <span className="self-center sm:self-auto shrink-0 whitespace-nowrap px-3 py-1 bg-[#43B02A] text-white text-xs font-semibold rounded-full border border-zinc-200">
             Modo Leitura
           </span>
         )}
       </div>
 
-      <Stepper currentStep={currentStep} steps={stepTitles} />
+      <div className="relative w-full min-w-0">
+        <div className="overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:overflow-visible">
+          <div className="min-w-[340px] sm:min-w-0">
+            <Stepper currentStep={currentStep} steps={stepTitles} />
+          </div>
+        </div>
+      </div>
 
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-6">
@@ -340,13 +349,13 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
               Voltar
             </button>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
               {readOnly ? (
                 <button
                   type="button"
                   disabled={isMutating}
                   onClick={() => router.push("/painel_controle/formulario_psicossocial/")}
-                  className="px-6 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl font-semibold transition-all cursor-pointer"
+                  className="w-full sm:w-auto min-h-11 sm:min-h-0 px-5 sm:px-6 py-2.5 bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-300/70 text-zinc-700 rounded-xl font-semibold text-sm sm:text-base transition-all flex items-center justify-center whitespace-nowrap cursor-pointer disabled:opacity-50"
                 >
                   Voltar para a Listagem
                 </button>
@@ -357,7 +366,7 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
                   key="next-step-btn"
                   type="button"
                   onClick={handleNext}
-                  className="px-6 py-2.5 bg-[#D72685] hover:opacity-80 text-white rounded-xl font-bold transition-opacity shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto min-h-11 sm:min-h-0 px-5 sm:px-6 py-2.5 bg-[#D72685] hover:opacity-85 active:scale-[0.99] text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-sm flex items-center justify-center whitespace-nowrap cursor-pointer"
                 >
                   Próximo
                 </button>
@@ -366,9 +375,9 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
                   key="submit-form-btn"
                   type="submit"
                   disabled={isSubmitting || isMutating || !isSubmitReady}
-                  className="px-6 py-2.5 bg-[#43B02A] hover:opacity-80 text-white rounded-xl font-bold transition-opacity shadow-sm disabled:opacity-50 cursor-pointer"
+                  className="w-full sm:w-auto min-h-11 sm:min-h-0 px-5 sm:px-6 py-2.5 bg-[#43B02A] hover:opacity-85 active:scale-[0.99] text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-sm flex items-center justify-center whitespace-nowrap disabled:opacity-50 cursor-pointer"
                 >
-                  {(isSubmitting || isMutating)
+                  {isSubmitting || isMutating
                     ? "Salvando..."
                     : isEditing
                       ? "Salvar Alterações"
