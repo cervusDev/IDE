@@ -31,6 +31,7 @@ export default function Home() {
 
   async function handleLogin(data: LoginFormData) {
     try {
+      console.log("hey")
       await login({
         email: data.email,
         password: data.password,

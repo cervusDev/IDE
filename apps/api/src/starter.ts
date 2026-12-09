@@ -7,7 +7,6 @@ async function start(): Promise<void> {
   const server = new FastifyServer(errorHandler);
   const bootstrap = new Bootstrap(server);
   await bootstrap.start();
-  console.log("OK")
 }
 
 start();
