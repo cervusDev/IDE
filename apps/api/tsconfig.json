@@ -5,22 +5,33 @@
     "moduleResolution": "NodeNext",
     "outDir": "dist",
     "rootDir": "src",
-
     "strict": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-
     "sourceMap": true,
-    "baseUrl": ".",
     "paths": {
-      "@application/*": ["src/application/*"],
-      "@config/*": ["src/config/*"],
-      "@domain/*": ["src/domain/*"],
-      "@environment/*": ["src/environment/*"],
-      "@infra/*": ["src/infra/*"],
-      "@shared/*": ["src/shared/*"]
+      "@application/*": [
+        "./application/*"
+      ],
+      "@config/*": [
+        "./src/config/*"
+      ],
+      "@domain/*": [
+        "./src/domain/*"
+      ],
+      "@environment/*": [
+        "./src/environment/*"
+      ],
+      "@infra/*": [
+        "./src/infra/*"
+      ],
+      "@shared/*": [
+        "./src/shared/*"
+      ]
     }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }
