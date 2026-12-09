@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff;
+  --foreground: #18181b;
+}
+
+@theme {
+  --color-brand-dark: #051C2C;
+  --color-brand-blue: #307FE2;
+  --color-brand-magenta: #D72685;
+  --color-brand-yellow: #F2CD00;
+  --color-brand-green: #43B02A;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}

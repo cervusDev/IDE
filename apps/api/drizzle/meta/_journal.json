@@ -5,8 +5,78 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1793222872659,
-      "tag": "0000_create_users_table",
+      "when": 1793472392669,
+      "tag": "0000_dear_stark_industries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793660626227,
+      "tag": "0001_lethal_infant_terrible",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793662395118,
+      "tag": "0002_minor_fixer",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793736798873,
+      "tag": "0003_natural_enchantress",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793738681499,
+      "tag": "0004_cultured_enchantress",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794276446782,
+      "tag": "0005_overrated_songbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794515497134,
+      "tag": "0006_sudden_namorita",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794717155379,
+      "tag": "0007_perfect_banshee",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1794848386891,
+      "tag": "0008_material_legion",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794849070087,
+      "tag": "0009_slow_pyro",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794849140630,
+      "tag": "0010_wakeful_colleen_wing",
       "breakpoints": true
     }
   ]
