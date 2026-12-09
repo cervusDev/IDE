@@ -1,5 +1,5 @@
 'use client'
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { StepReview } from "./steps/review";
 import { Stepper } from "@/components/ui/stepper";
@@ -331,13 +331,15 @@ export const PsychosocialForm = ({ initialData, formId, readOnly = false }: Psyc
 
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 mt-6">
-          <fieldset disabled={readOnly} className="space-y-6">
-            {currentStep === 1 && <StepGeneralData />}
-            {currentStep === 2 && <StepSocialPrograms />}
-            {currentStep === 3 && <StepFamilyComposition readOnly={readOnly} />}
-            {currentStep === 4 && <StepPsychosocialEvaluation />}
-            {currentStep === 5 && <StepReview readOnly={readOnly} />}
-          </fieldset>
+          <Suspense fallback={null}>
+            <fieldset disabled={readOnly} className="space-y-6">
+              {currentStep === 1 && <StepGeneralData />}
+              {currentStep === 2 && <StepSocialPrograms />}
+              {currentStep === 3 && <StepFamilyComposition readOnly={readOnly} />}
+              {currentStep === 4 && <StepPsychosocialEvaluation />}
+              {currentStep === 5 && <StepReview readOnly={readOnly} />}
+            </fieldset>
+          </Suspense>
 
           <div className="flex flex-col-reverse sm:flex-row justify-between gap-4 pt-6 border-t border-zinc-200">
             <button
