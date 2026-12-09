@@ -1,6 +1,6 @@
 'use client'
 
-import { use } from "react";
+import { Suspense, use } from "react";
 import { Loader2 } from "lucide-react";
 import PsychosocialForm from "@/app/painel_controle/formulario_psicossocial/cadastrar/page";
 import { useFindScreening } from "@/hooks/useScreening"; // Ajuste o caminho do seu hook
@@ -86,10 +86,12 @@ export default function EditarFormularioPage({ params }: PageProps) {
   };
 
   return (
-    <PsychosocialForm 
-      initialData={initialData} 
-      formId={id} 
-      readOnly={false} 
-    />
+    <Suspense fallback={<div>Carregando formulário...</div>}>
+      <PsychosocialForm
+        initialData={initialData}
+        formId={id}
+        readOnly={false}
+      />
+    </Suspense>
   );
 }
