@@ -8,9 +8,10 @@ export default function DashboardHomeLayout({
   children: React.ReactNode;
 }) {
   return (
-<div className="flex flex-col lg:flex-row min-h-dvh w-full bg-[var(--background)] text-zinc-900 relative overflow-x-clip">
-      <Sidebar />
-
+    <div className="flex flex-col lg:flex-row min-h-dvh w-full bg-[var(--background)] text-zinc-900 relative overflow-x-clip">
+      <Suspense fallback={null}>
+        <Sidebar />
+      </Suspense>
       {/* O Suspense isola o uso de usePathname() e evita o erro de prerendering */}
       <Suspense fallback={null}>
         <BackButton />
