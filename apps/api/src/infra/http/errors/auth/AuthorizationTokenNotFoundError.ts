@@ -1,5 +1,5 @@
 import { EHttpCode } from "@infra/http/enums/HttpCode";
-import IErrorConstructor from "@shared/interfaces/IErrorConstructor";
+import { BaseError } from "../BaseError";
 
 class AuthorizationTokenNotFoundError extends Error {
   public readonly message: string;
@@ -8,7 +8,7 @@ class AuthorizationTokenNotFoundError extends Error {
 
   public readonly statusCode: EHttpCode;
 
-  constructor(inputData?: Omit<IErrorConstructor, 'sku'>) {
+  constructor(inputData?: Omit<BaseError, 'sku'>) {
     super();
     this.message = 'Authorization token not found';
     this.statusCode = inputData?.statusCode || EHttpCode.UNAUTHORIZED;
