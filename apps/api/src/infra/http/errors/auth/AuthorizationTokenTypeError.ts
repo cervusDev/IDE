@@ -8,7 +8,7 @@ class AuthorizationTokenTypeError extends Error {
 
   public readonly statusCode: EHttpCode;
 
-  constructor(inputData?: Omit<BaseError, 'sku'>) {
+  constructor(inputData?: any) {
     super();
     this.message = 'Authorization token type is wrong';
     this.statusCode = inputData?.statusCode || EHttpCode.UNAUTHORIZED;
