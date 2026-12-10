@@ -1,46 +1,52 @@
-'use client'
+'use client';
 
-import { use, useState } from "react";
+import { Suspense, use, useState } from "react";
 import { PsychosocialForm } from "../../cadastrar/page";
-import { useVersionsScreening, useFindScreening } from "@/hooks/useScreening"; // Ajuste o caminho do hook
+import { useVersionsScreening, useFindScreening } from "@/hooks/useScreening";
 import { Loader2, History } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export default function VisualizarFormularioPage({ params }: PageProps) {
+function LoadingFallback() {
+  return (
+    <div className="flex flex-col justify-center items-center min-h-[600px] gap-3">
+      <Loader2 className="w-8 h-8 animate-spin text-[#D72685]" />
+      <p className="text-zinc-600 font-medium">Carregando detalhes do cadastro...</p>
+    </div>
+  );
+}
+
+function VisualizarFormularioContent({ params }: PageProps) {
   const resolvedParams = use(params);
   const initialId = resolvedParams.id;
   const [selectedId, setSelectedId] = useState<string>(initialId);
-  const { data: screeningDetail, isLoading: isLoadingDetail, isError: isErrorDetail } = useFindScreening(selectedId);
+
+  const { data: screeningDetail, isLoading: isLoadingDetail, isError: isErrorDetail } =
+    useFindScreening(selectedId);
+
   const registration = screeningDetail?.informational?.registration ?? "";
   const { data: versionsData } = useVersionsScreening(
     { registration },
     { enabled: Boolean(registration) }
   );
 
-  // 3. Busca a lista de versões vinculadas ao registro (para permitir a troca de versão na tela)
-
   if (isLoadingDetail) {
-    return (
-      <div className="flex flex-col justify-center items-center min-h-[600px] gap-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#D72685]" />
-        <p className="text-zinc-600 font-medium">Carregando detalhes do cadastro...</p>
-      </div>
-    );
+    return <LoadingFallback />;
   }
 
   if (isErrorDetail || !screeningDetail) {
     return (
       <div className="flex flex-col justify-center items-center min-h-[600px] gap-2">
         <p className="text-red-600 font-semibold">Erro ao carregar os dados do formulário.</p>
-        <p className="text-zinc-500 text-sm">O registro solicitado não foi encontrado ou ocorreu uma falha na rede.</p>
+        <p className="text-zinc-500 text-sm">
+          O registro solicitado não foi encontrado ou ocorreu uma falha na rede.
+        </p>
       </div>
     );
   }
 
-  // Mapeia os dados vindos da API para o formato esperado pelo `FormSchemaType` do PsychosocialForm
   const formattedInitialData = {
     healthUnity: screeningDetail.informational.healthUnity,
     registration: screeningDetail.informational.registration,
@@ -83,7 +89,7 @@ export default function VisualizarFormularioPage({ params }: PageProps) {
       fullName: member.fullName,
       age: member.age,
       relationship: member.relationship,
-      educational_attainment: member.educationalAttainment, // Ajuste caso a chave no form seja educationalAttainment
+      educational_attainment: member.educationalAttainment,
       educationalAttainment: member.educationalAttainment,
       contact: member.contact,
     })),
@@ -94,7 +100,6 @@ export default function VisualizarFormularioPage({ params }: PageProps) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 space-y-4">
-      {/* Barra superior de histórico / seletor de versões */}
       {versionsData?.list && versionsData.list.length > 1 && (
         <div className="bg-white p-3 rounded-2xl border border-zinc-200 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-fit">
           <div className="flex items-center gap-2 text-zinc-700 font-medium text-sm whitespace-nowrap">
@@ -117,12 +122,19 @@ export default function VisualizarFormularioPage({ params }: PageProps) {
         </div>
       )}
 
-      {/* Formulário em modo de visualização (readOnly={true}) */}
       <PsychosocialForm
         initialData={formattedInitialData as any}
         formId={selectedId}
         readOnly={true}
       />
     </div>
+  );
+}
+
+export default function VisualizarFormularioPage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <VisualizarFormularioContent params={params} />
+    </Suspense>
   );
 }
