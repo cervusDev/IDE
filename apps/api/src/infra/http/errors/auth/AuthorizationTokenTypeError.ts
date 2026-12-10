@@ -1,5 +1,4 @@
 import { EHttpCode } from "@infra/http/enums/HttpCode";
-import { BaseError } from "../BaseError";
 
 class AuthorizationTokenTypeError extends Error {
   public readonly message: string;
